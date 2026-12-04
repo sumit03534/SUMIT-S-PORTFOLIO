@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SUMIT'S PORTFOLIO</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: #ffffff;
+            color: black;
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            height: 80px;
+            background-color: #ffffff;
+        }
+
+        nav ul {
+            display: flex;
+            justify-content: center;
+        }
+
+        nav ul li {
+            list-style: none;
+            margin: 0 23px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: rgb(0, 0, 0);
+        }
+
+        nav ul li a:hover {
+            text-decoration: none;
+            color: grey;
+        }
+
+        .left {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .left a {
+            text-decoration: none;
+            color: rgb(0, 0, 0);
+        }
+
+        .firstsection {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            margin: 60px 0;
+        }
+
+        .firstsection div {
+            width: 30%;
+            margin: 60px 0;
+        }
+
+        .leftSection {
+            font-size: 3rem;
+            margin: 30px 0;
+        }
+
+        .rightSection img {
+            width: 130%;
+        }
+
+        .purple {
+            color: rgb(0, 0, 0);
+            font-weight: bold;
+        }
+
+        #element {
+            color: rgb(0, 0, 0);
+            font-weight: bold;
+        }
+
+        .about {
+            background-color: #f6f6f6;
+            padding: 0 3vw;
+        }
+
+        .about-inner {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            /* content starts about a third of the way across */
+            border-top: 1px solid #cfcfcf;
+            border-bottom: 1px solid #cfcfcf;
+            padding: 3.6vw 0 9vw;
+        }
+
+        .about-label {
+            margin: 0.5vw 0 0;
+            font-size: clamp(0.75rem, 0.9vw, 1.1rem);
+            letter-spacing: 0.04em;
+            color: #555;
+        }
+
+        .about-content {
+            max-width: 840px;
+        }
+
+        .about-content h2 {
+            margin: 0 0 2.2vw;
+            font-size: clamp(2rem, 3.1vw, 3.75rem);
+            font-weight: 400;
+            line-height: 1.25;
+            letter-spacing: -0.02em;
+            color: #1a1a1a;
+        }
+
+        .about-content p {
+            margin: 0 0 1.8vw;
+            font-size: clamp(1rem, 1.15vw, 1.4rem);
+            line-height: 1.7;
+            color: #6b6b6b;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+        }
+
+        .tags span {
+            padding: 16px 24px;
+            border: 1px solid #bdbdbd;
+            border-radius: 999px;
+            font-size: clamp(0.8rem, 0.9vw, 1.1rem);
+            color: #1a1a1a;
+        }
+
+        @media (max-width: 800px) {
+            .about {
+                padding: 0 24px;
+            }
+
+            .about-inner {
+                grid-template-columns: 1fr;
+                gap: 24px;
+                padding: 40px 0 70px;
+            }
+
+            .about-content h2 {
+                font-size: 2rem;
+                margin-bottom: 20px;
+            }
+
+            .about-content p {
+                margin-bottom: 20px;
+            }
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        .work {
+            background-color: #f6f6f6;
+            padding: 0 3vw 6vw;
+        }
+
+        /* the About section already draws the line above, so no border-top here */
+        .work-inner {
+            padding-top: 3.2vw;
+        }
+
+        .work-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2.8vw;
+        }
+
+        .work-head h2 {
+            margin: 0;
+            font-size: clamp(1.5rem, 2.1vw, 2.6rem);
+            font-weight: 400;
+            color: #1a1a1a;
+        }
+
+        .work-count {
+            font-size: clamp(0.8rem, 0.9vw, 1.1rem);
+            color: #555;
+        }
+
+        .work-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.6vw;
+        }
+
+        .card {
+            display: block;
+            text-decoration: none;
+            color: #1a1a1a;
+        }
+
+        /* tiles */
+        .tile {
+            aspect-ratio: 1.38 / 1;
+            padding: 5.6%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .flip {
+            perspective: 1400px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            outline: none;
+        }
+
+        .card:hover .flip {
+            transform: translateY(-4px);
+        }
+
+        .flip-inner {
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.7s cubic-bezier(0.4, 0.2, 0.2, 1);
+        }
+
+        .flip.flipped .flip-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flip-face {
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+        }
+
+        /* back sits exactly on top of the front, turned around */
+        .flip-back {
+            position: absolute;
+            inset: 0;
+            transform: rotateY(180deg);
+        }
+
+        .back-label,
+        .back-hint {
+            font-size: clamp(0.6rem, 0.75vw, 0.95rem);
+            letter-spacing: 0.04em;
+            opacity: 0.7;
+        }
+
+        .back-list {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .back-list li {
+            padding: 1.1vw 0;
+            border-top: 1px solid currentColor;
+            font-size: clamp(1rem, 1.7vw, 2.1rem);
+            font-weight: 300;
+        }
+
+        .back-list li:last-child {
+            border-bottom: 1px solid currentColor;
+        }
+
+        .arrow {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .tile-dark {
+            background: #1c1c1c;
+            color: #f6f6f6;
+        }
+
+        .tile-light {
+            background: #d9d9d9;
+            color: #1a1a1a;
+        }
+
+        .tile-top {
+            display: flex;
+            justify-content: flex-start;
+            align-items: flex-end;
+            font-size: clamp(0.6rem, 0.75vw, 0.95rem);
+            line-height: 1.3;
+            letter-spacing: 0.02em;
+        }
+
+        .tile-bottom {
+            display: flex;
+            justify-content: flex-end;
+            align-items: flex-end;
+            font-size: clamp(0.6rem, 0.75vw, 0.95rem);
+            line-height: 1.3;
+            letter-spacing: 0.02em;
+        }
+
+        .tile-top {
+            align-items: flex-start;
+        }
+
+        .tile-big {
+            font-size: clamp(4rem, 10vw, 11rem);
+            font-weight: 700;
+            letter-spacing: -0.04em;
+            line-height: 1;
+        }
+
+        .tile-big-lines {
+            font-size: clamp(2.5rem, 5.6vw, 6.5rem);
+            font-weight: 500;
+            line-height: 1.02;
+        }
+
+        .tile-big-bold {
+            font-weight: 700;
+            letter-spacing: -0.04em;
+        }
+
+        .tile-tagline {
+            font-size: clamp(0.75rem, 1.1vw, 1.4rem);
+            line-height: 1.25;
+        }
+
+        .tile-dark .tile-tagline {
+            font-size: clamp(1rem, 1.8vw, 2.2rem);
+            font-weight: 300;
+        }
+
+        /* caption under each tile */
+        .card-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 1.6vw;
+        }
+
+        .card-title h3 {
+            margin: 0;
+            font-size: clamp(1.1rem, 1.5vw, 1.9rem);
+            font-weight: 400;
+        }
+
+        .arrow {
+            font-size: clamp(1.1rem, 1.3vw, 1.6rem);
+            transition: transform 0.25s ease;
+        }
+
+        .card:hover .arrow {
+            transform: translate(3px, -3px);
+        }
+
+        .card-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 0.8vw;
+            font-size: clamp(0.8rem, 0.95vw, 1.15rem);
+            color: #6b6b6b;
+        }
+
+        @media (max-width: 800px) {
+            .work {
+                padding: 0 4vw 80px;
+            }
+
+            .work .work-inner {
+                max-width: 1520px;
+                margin: 0 auto;
+                padding-top: 48px;
+            }
+
+            .work .work-grid {
+                gap: 28px;
+            }
+
+            .work .card {
+                container-type: inline-size;
+            }
+
+            .work .tile {
+                padding: 5.6%;
+            }
+
+            .work .tile-top,
+            .work .tile-bottom {
+                font-size: 1.6cqw;
+            }
+
+            .work .tile-big {
+                font-size: 24cqw;
+            }
+
+            .work .tile-big-lines {
+                font-size: 12cqw;
+            }
+
+            .work .tile-tagline {
+                font-size: 2cqw;
+            }
+
+            .work .tile-dark .tile-tagline {
+                font-size: 4cqw;
+            }
+
+            .work .back-label,
+            .work .back-hint {
+                font-size: 1.6cqw;
+            }
+
+            .work .back-list li {
+                padding: 1.8cqw 0;
+                font-size: 3.2cqw;
+            }
+
+            .work .work-head h2 {
+                font-size: 32px;
+            }
+
+            .work .card-title {
+                margin-top: 20px;
+            }
+
+            .work .card-title h3 {
+                font-size: 24px;
+            }
+
+            .work .arrow {
+                font-size: 22px;
+            }
+
+            .work .card-meta {
+                margin-top: 12px;
+                font-size: 15px;
+            }
+        }
+
+        .contact {
+            background-color: #1c1c1c;
+            color: #f6f6f6;
+            padding: 90px 4vw 50px;
+        }
+
+        .contact-inner {
+            max-width: 1520px;
+            margin: 0 auto;
+        }
+
+        .contact-label {
+            margin: 0 0 70px;
+            font-size: 14px;
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+            color: #a8a8a8;
+        }
+
+        .contact-cta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 24px;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .contact-cta h2 {
+            margin: 0;
+            font-size: clamp(2.5rem, 6.2vw, 6.5rem);
+            font-weight: 400;
+            line-height: 1.1;
+            letter-spacing: -0.03em;
+        }
+
+        .contact-arrow {
+            font-size: clamp(2rem, 4vw, 4.5rem);
+            line-height: 1;
+            transition: transform 0.3s ease;
+        }
+
+        .contact-cta:hover .contact-arrow {
+            transform: translate(8px, -8px);
+        }
+
+        .contact-mail {
+            display: inline-block;
+            margin: 60px 0 70px;
+            font-size: clamp(1.1rem, 1.6vw, 1.7rem);
+            color: #e6e6e6;
+            text-decoration: underline;
+            text-underline-offset: 6px;
+            text-decoration-color: #777;
+            transition: color 0.2s, text-decoration-color 0.2s;
+        }
+
+        .contact-mail:hover {
+            color: #fff;
+            text-decoration-color: #fff;
+        }
+
+        .contact-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            padding-top: 28px;
+            border-top: 1px solid #3a3a3a;
+            font-size: 15px;
+            color: #a8a8a8;
+        }
+
+        .contact-links {
+            display: flex;
+            gap: 36px;
+        }
+
+        .contact-links a {
+            color: #e6e6e6;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .contact-links a:hover {
+            color: #fff;
+            text-decoration: underline;
+        }
+
+        @media (max-width: 800px) {
+            .contact {
+                padding: 60px 24px 36px;
+            }
+
+            .contact-label {
+                margin-bottom: 40px;
+            }
+
+            .contact-mail {
+                margin: 36px 0 44px;
+            }
+
+            .contact-links {
+                gap: 20px;
+                flex-wrap: wrap;
+            }
+        }
+
+        .contact-bottom {
+            background: #1c1c1c;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <nav>
+            <div class="left"><a href="#home">SUMIT'S PORTFOLIO</a></div>
+            <div class="right">
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#contact">Contact Me</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+    <main>
+
+        <section class="firstsection" id="home">
+            <div class="leftSection">
+                Hi,
+                My name is <span class="purple">Sumit</span> and I am a passionate
+                <span id="element"></span>
+            </div>
+
+            <div class="rightSection">
+                <img src="bg.png" alt="">
+            </div>
+        </section>
+        <section class="about" id="about">
+            <div class="about-inner">
+                <p class="about-label">A LITTLE ABOUT ME</p>
+
+                <div class="about-content">
+                    <h2>Good design softens the noise so clarity can shine through.</h2>
+                    <p>
+                        I build and design websites, backends, and the cloud they run on.
+                        My approach is rooted in curiosity, clarity, and a belief that the
+                        smallest details make the biggest difference.
+                    </p>
+                    <div class="tags">
+                        <!-- <span>Java backend</span> -->
+                        <span>Cloud &amp; DevOps</span>
+                        <span>Web Development</span>
+                        <span>Web Design</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="work" id="services">
+            <div class="work-inner">
+                <div class="work-head">
+                    <h2>Services</h2>
+                    <span class="work-count">01 — 02</span>
+                </div>
+                <div class="work-grid">
+                    <div class="card">
+                        <div class="flip" tabindex="0" role="button" aria-label="Flip to see details">
+                            <div class="flip-inner">
+
+                                <!-- FRONT: your existing tile, unchanged except the extra class -->
+                                <div class="tile tile-dark flip-face">
+                                    <div class="tile-top">
+                                        <span>FULL-STACK<br>WEB PROJECTS</span>
+                                    </div>
+                                    <div class="tile-big tile-big-lines tile-big-bold">Web<br>development</div>
+                                    <div class="tile-bottom">
+                                        <span>EST. 2026</span>
+                                    </div>
+                                </div>
+
+                                <!-- BACK: the list -->
+                                <div class="tile tile-dark flip-face flip-back">
+                                    <span class="back-label">WHAT'S INSIDE</span>
+                                    <ul class="back-list">
+                                        <li>Responsive layouts</li>
+                                        <li>HTML, CSS &amp; JavaScript</li>
+                                        <li>Java backend APIs</li>
+                                        <li>Cloud deployment on AWS</li>
+                                    </ul>
+                                    <span class="back-hint">Click to flip back</span>
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <div class="card-title">
+                            <h3>Web Development — Ideas, built for the web</h3>
+                            <a class="arrow" href="#">↗</a>
+                        </div>
+                        <div class="card-meta">
+                            <span>HTML · CSS · JavaScript</span>
+                            <span>Personal project</span>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="flip" tabindex="0" role="button" aria-label="Flip to see details">
+                            <div class="flip-inner">
+
+                                <!-- FRONT: your existing tile, unchanged except the extra class -->
+                                <div class="tile tile-light flip-face">
+                                    <div class="tile-top">
+                                        <span>FULL-STACK<br>WEB PROJECTS</span>
+                                    </div>
+                                    <div class="tile-big tile-big-lines tile-big-bold">Cloud,<br>And DevOps</div>
+                                    <div class="tile-bottom">
+                                        <span>EST. 2026</span>
+                                    </div>
+                                </div>
+
+                                <!-- BACK: the list -->
+                                <div class="tile tile-light flip-face flip-back">
+                                    <span class="back-label">WHAT'S INSIDE</span>
+                                    <ul class="back-list">
+                                        <li>VPC, subnets &amp; route tables</li>
+                                        <li>Internet gateway &amp; NAT</li>
+                                        <li>Security groups &amp; NACLs</li>
+                                        <li>Everything defined in Terraform</li>
+                                    </ul>
+                                    <span class="back-hint">Click to flip back</span>
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <div class="card-title">
+                            <h3>Cloud & DevOps — Ideas, built for the cloud</h3>
+                            <a class="arrow" href="#">↗</a>
+                        </div>
+                        <div class="card-meta">
+                            <span>LINUX · NETWORKING · DOCKER</span>
+                            <span>Personal project</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <footer class="contact" id="contact">
+            <div class="contact-inner">
+                <p class="contact-label">Have a project in mind?</p>
+
+                <a class="contact-cta" href="mailto:sumitkr2075@gmail.com">
+                    <h2>Let’s make it happen.</h2>
+                    <span class="contact-arrow">↗</span>
+                </a>
+
+                <a class="contact-mail" href="mailto:sumitkr2075@gmail.com">sumitkr2075@gmail.com</a>
+
+                <div class="contact-bottom">
+                    <span>© 2026 Sumit</span>
+                    <div class="contact-links">
+                        <a href="https://github.com/sumit03534" target="_blank" rel="noopener">GitHub ↗</a>
+                        <a href="https://www.linkedin.com/in/sumit-kumar-840u/" target="_blank" rel="noopener">LinkedIn
+                            ↗</a>
+                        <a href="https://www.instagram.com/fake__profile_2/?hl=en" target="_blank"
+                            rel="noopener">Instagram ↗</a>
+                        <a href="#home">Back to top ↑</a>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </main>
+    <script src="https://unpkg.com/typed.js@3.0.0/dist/typed.umd.js"></script>
+    <script>
+        var typed = new Typed('#element', {
+            strings: ['Web Developer', 'Web Designer', 'DevOps Engineer'],
+            typeSpeed: 50,
+        });
+        document.querySelectorAll('.flip').forEach(function (el) {
+            function toggle() { el.classList.toggle('flipped'); }
+            el.addEventListener('click', toggle);
+            el.addEventListener('keydown', function (e) {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    toggle();
+                }
+            });
+        });
+    </script>
+</body>
+
+
+</html>
