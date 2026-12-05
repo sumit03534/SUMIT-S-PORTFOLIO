@@ -7,8 +7,17 @@
     <title>SUMIT'S PORTFOLIO</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;700&display=swap" rel="stylesheet">
     <style>
+        * { box-sizing: border-box; }
+
+        html {
+            scroll-behavior: smooth;
+            -webkit-text-size-adjust: 100%;
+        }
+
+        img { max-width: 100%; height: auto; }
+
         body {
             background-color: #ffffff;
             color: black;
@@ -55,6 +64,11 @@
             color: rgb(0, 0, 0);
         }
 
+        /* hamburger button: hidden on desktop */
+        .menu-toggle {
+            display: none;
+        }
+
         .firstsection {
             display: flex;
             justify-content: space-around;
@@ -94,7 +108,6 @@
         .about-inner {
             display: grid;
             grid-template-columns: 1fr 2fr;
-            /* content starts about a third of the way across */
             border-top: 1px solid #cfcfcf;
             border-bottom: 1px solid #cfcfcf;
             padding: 3.6vw 0 9vw;
@@ -162,16 +175,11 @@
             }
         }
 
-        html {
-            scroll-behavior: smooth;
-        }
-
         .work {
             background-color: #f6f6f6;
             padding: 0 3vw 6vw;
         }
 
-        /* the About section already draws the line above, so no border-top here */
         .work-inner {
             padding-top: 3.2vw;
         }
@@ -205,9 +213,9 @@
             display: block;
             text-decoration: none;
             color: #1a1a1a;
+            min-width: 0; /* lets grid children shrink instead of overflowing */
         }
 
-        /* tiles */
         .tile {
             aspect-ratio: 1.38 / 1;
             padding: 5.6%;
@@ -242,7 +250,6 @@
             -webkit-backface-visibility: hidden;
         }
 
-        /* back sits exactly on top of the front, turned around */
         .flip-back {
             position: absolute;
             inset: 0;
@@ -338,11 +345,11 @@
             font-weight: 300;
         }
 
-        /* caption under each tile */
         .card-title {
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 12px;
             margin-top: 1.6vw;
         }
 
@@ -364,6 +371,7 @@
         .card-meta {
             display: flex;
             justify-content: space-between;
+            gap: 12px;
             margin-top: 0.8vw;
             font-size: clamp(0.8rem, 0.95vw, 1.15rem);
             color: #6b6b6b;
@@ -500,6 +508,7 @@
             text-underline-offset: 6px;
             text-decoration-color: #777;
             transition: color 0.2s, text-decoration-color 0.2s;
+            overflow-wrap: anywhere;
         }
 
         .contact-mail:hover {
@@ -557,14 +566,242 @@
         .contact-bottom {
             background: #1c1c1c;
         }
+
+        /* =====================================================
+           RESPONSIVE ADDITIONS
+           ===================================================== */
+
+        /* Small laptops / large tablets: give the hero text more room */
+        @media (max-width: 1100px) {
+            .firstsection div {
+                width: 38%;
+            }
+
+            .leftSection {
+                font-size: 2.25rem;
+            }
+        }
+
+        /* Tablets and below: stack the hero */
+        @media (max-width: 900px) {
+            .firstsection {
+                flex-direction: column;
+                align-items: stretch;
+                justify-content: flex-start;
+                gap: 24px;
+                margin: 32px 0 48px;
+                padding: 0 24px;
+            }
+
+            .firstsection div {
+                width: 100%;
+                margin: 0;
+            }
+
+            .firstsection .leftSection {
+                font-size: clamp(1.9rem, 7vw, 2.75rem);
+                line-height: 1.25;
+                min-height: 5.6em; /* stops the page jumping while the typing text wraps */
+            }
+
+            .rightSection img {
+                display: block;
+                width: 100%;
+                max-width: 480px;
+                margin: 0 auto;
+            }
+        }
+
+        /* Phones: hamburger nav */
+        @media (max-width: 768px) {
+            html {
+                scroll-padding-top: 64px;
+            }
+
+            header {
+                position: sticky;
+                top: 0;
+                z-index: 50;
+                background: #fff;
+            }
+
+            nav {
+                position: relative;
+                height: 64px;
+                padding: 0 20px;
+                justify-content: space-between;
+            }
+
+            .left {
+                font-size: 1.05rem;
+            }
+
+            .menu-toggle {
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                gap: 5px;
+                width: 44px;
+                height: 44px;
+                padding: 10px;
+                background: none;
+                border: 0;
+                cursor: pointer;
+            }
+
+            .menu-toggle span {
+                display: block;
+                width: 100%;
+                height: 2px;
+                background: #000;
+                transition: transform 0.3s ease, opacity 0.2s ease;
+            }
+
+            nav.open .menu-toggle span:nth-child(1) {
+                transform: translateY(7px) rotate(45deg);
+            }
+
+            nav.open .menu-toggle span:nth-child(2) {
+                opacity: 0;
+            }
+
+            nav.open .menu-toggle span:nth-child(3) {
+                transform: translateY(-7px) rotate(-45deg);
+            }
+
+            nav .right {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: #fff;
+                border-bottom: 1px solid #e5e5e5;
+                max-height: 0;
+                overflow: hidden;
+                transition: max-height 0.3s ease;
+            }
+
+            nav.open .right {
+                max-height: 320px;
+            }
+
+            nav ul {
+                flex-direction: column;
+                align-items: stretch;
+                margin: 0;
+                padding: 8px 20px 16px;
+            }
+
+            nav ul li {
+                margin: 0;
+                padding: 12px 0;
+                border-bottom: 1px solid #f0f0f0;
+            }
+
+            nav ul li:last-child {
+                border-bottom: 0;
+            }
+
+            .tags {
+                gap: 12px;
+            }
+
+            .tags span {
+                padding: 12px 18px;
+                font-size: 0.85rem;
+            }
+        }
+
+        /* Phones: one service card per row, bigger text inside tiles */
+        @media (max-width: 600px) {
+            .work .work-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .work .tile {
+                aspect-ratio: 1.1 / 1;
+            }
+
+            .work .tile-top,
+            .work .tile-bottom {
+                font-size: 3.4cqw;
+            }
+
+            .work .tile-big-lines {
+                font-size: 13cqw;
+            }
+
+            .work .back-label,
+            .work .back-hint {
+                font-size: 3.2cqw;
+            }
+
+            .work .back-list li {
+                padding: 2.6cqw 0;
+                font-size: 4.8cqw;
+            }
+
+            .work .card-title h3 {
+                font-size: 20px;
+            }
+
+            .work .card-meta {
+                flex-direction: column;
+                gap: 4px;
+                font-size: 14px;
+            }
+
+            .contact-cta h2 {
+                font-size: 2.25rem;
+            }
+
+            .contact-arrow {
+                font-size: 2rem;
+            }
+
+            .contact-bottom {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+
+        /* Very small phones */
+        @media (max-width: 360px) {
+            .left {
+                font-size: 0.95rem;
+            }
+
+            .firstsection {
+                padding: 0 16px;
+            }
+
+            .contact-cta h2 {
+                font-size: 2rem;
+            }
+        }
+
+        /* Touch devices: no hover lift (hover sticks after tap) */
+        @media (hover: none) {
+            .card:hover .flip {
+                transform: none;
+            }
+
+            .card:hover .arrow {
+                transform: none;
+            }
+        }
     </style>
 </head>
 
 <body>
     <header>
-        <nav>
+        <nav id="nav">
             <div class="left"><a href="#home">SUMIT'S PORTFOLIO</a></div>
-            <div class="right">
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="menu">
+                <span></span><span></span><span></span>
+            </button>
+            <div class="right" id="menu">
                 <ul>
                     <li><a href="#home">Home</a></li>
                     <li><a href="#about">About</a></li>
@@ -618,7 +855,6 @@
                         <div class="flip" tabindex="0" role="button" aria-label="Flip to see details">
                             <div class="flip-inner">
 
-                                <!-- FRONT: your existing tile, unchanged except the extra class -->
                                 <div class="tile tile-dark flip-face">
                                     <div class="tile-top">
                                         <span>FULL-STACK<br>WEB PROJECTS</span>
@@ -629,7 +865,6 @@
                                     </div>
                                 </div>
 
-                                <!-- BACK: the list -->
                                 <div class="tile tile-dark flip-face flip-back">
                                     <span class="back-label">WHAT'S INSIDE</span>
                                     <ul class="back-list">
@@ -657,7 +892,6 @@
                         <div class="flip" tabindex="0" role="button" aria-label="Flip to see details">
                             <div class="flip-inner">
 
-                                <!-- FRONT: your existing tile, unchanged except the extra class -->
                                 <div class="tile tile-light flip-face">
                                     <div class="tile-top">
                                         <span>FULL-STACK<br>WEB PROJECTS</span>
@@ -668,7 +902,6 @@
                                     </div>
                                 </div>
 
-                                <!-- BACK: the list -->
                                 <div class="tile tile-light flip-face flip-back">
                                     <span class="back-label">WHAT'S INSIDE</span>
                                     <ul class="back-list">
@@ -684,7 +917,7 @@
                         </div>
 
                         <div class="card-title">
-                            <h3>Cloud & DevOps — Ideas, built for the cloud</h3>
+                            <h3>Cloud &amp; DevOps — Ideas, built for the cloud</h3>
                             <a class="arrow" href="#">↗</a>
                         </div>
                         <div class="card-meta">
@@ -726,6 +959,7 @@
             strings: ['Web Developer', 'Web Designer', 'DevOps Engineer'],
             typeSpeed: 50,
         });
+
         document.querySelectorAll('.flip').forEach(function (el) {
             function toggle() { el.classList.toggle('flipped'); }
             el.addEventListener('click', toggle);
@@ -736,8 +970,28 @@
                 }
             });
         });
+
+        // Mobile menu
+        var nav = document.getElementById('nav');
+        var menuToggle = document.getElementById('menuToggle');
+
+        function setMenu(open) {
+            nav.classList.toggle('open', open);
+            menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        }
+
+        menuToggle.addEventListener('click', function () {
+            setMenu(!nav.classList.contains('open'));
+        });
+
+        document.querySelectorAll('#menu a').forEach(function (a) {
+            a.addEventListener('click', function () { setMenu(false); });
+        });
+
+        window.addEventListener('resize', function () {
+            if (window.innerWidth > 768) setMenu(false);
+        });
     </script>
 </body>
-
 
 </html>
