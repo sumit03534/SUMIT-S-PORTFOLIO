@@ -1025,7 +1025,7 @@
                     <p class="form-intro">Fill in your details</p>
 
                     <form id="connectForm"
-                        action="https://script.google.com/macros/s/AKfycby8XD_JqrpKIYtgdJBQpqi5t8hkc1CkDm1-oPA9XHg95NDmydpOtXgh0Pau4b4kHcj-/exec"
+                        action="https://script.google.com/macros/s/AKfycbynTyKhO1RLkggPrS5kj-NKtk_jpE37b40qQ7FhufuCRJr5Vy5EQCzMJjDpWoYKc6Tq/exec"
                         method="POST">
                         <label for="name">Full name *</label>
                         <input type="text" id="name" name="name" required>
@@ -1280,22 +1280,20 @@
             statusMsg.textContent = "Sending...";
 
             try {
-                const res = await fetch(form.action, {
+                await fetch(form.action, {
                     method: "POST",
-                    body: new FormData(form),
+                    body: new URLSearchParams(new FormData(form)),   // this line is the fix
                     mode: "no-cors"
                 });
-                // With no-cors the response is hidden, so treat a completed request as success
-                if (res.ok || res.type === "opaque") {
-                    form.reset();
-                    otherText.disabled = true;
-                    statusMsg.textContent = "";
-                    form.hidden = true;
-                    formIntro.hidden = true;
-                    thankYou.hidden = false;
-                } else {
-                    statusMsg.textContent = "Something went wrong. Please try again.";
-                }
+
+                // no-cors hides the response, so a finished request counts as success
+                form.reset();
+                otherText.disabled = true;
+                statusMsg.textContent = "";
+                form.hidden = true;
+                formIntro.hidden = true;
+                thankYou.hidden = false;
+
             } catch {
                 statusMsg.textContent = "Network error. Please try again.";
             }
