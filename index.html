@@ -126,7 +126,7 @@
             font-weight: 500;
             line-height: 1;
             text-decoration: none;
-            transition: background-color 0.2s, color 0.2sa;
+            transition: background-color 0.2s, color 0.2s;
         }
 
         .btn-primary {
@@ -159,6 +159,19 @@
 
         .connect-dialog::backdrop {
             background: rgba(0, 0, 0, .5);
+        }
+
+        .connect-dialog {
+            border: none;
+            border-radius: 12px;
+            width: min(92vw, 560px);
+            max-height: 90vh;
+            max-height: 90dvh;
+            padding: 32px 36px;
+            box-sizing: border-box;
+            overflow-y: auto;
+            overflow-x: hidden;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, .25);
         }
 
 
@@ -286,18 +299,77 @@
         }
 
         .connect-dialog .thank-you {
+            width: 100%;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
             text-align: center;
-            padding: 20px 0;
+            padding: 40px 10px 20px;
+        }
+
+        .connect-dialog .thank-you[hidden] {
+            display: none;
+        }
+
+        /* keeps hidden working with flex */
+
+        .connect-dialog .check-circle {
+            width: 76px;
+            height: 76px;
+            border-radius: 50%;
+            background: #22c55e;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 22px;
+            box-shadow: 0 8px 20px rgba(34, 197, 94, .35);
+            animation: pop .45s ease-out;
         }
 
         .connect-dialog .thank-you h3 {
-            font-size: 1.6rem;
+            font-size: 2rem;
             margin: 0 0 10px;
         }
 
         .connect-dialog .thank-you p {
             font-size: 1.1rem;
-            margin: 0 0 10px;
+            line-height: 1.6;
+            color: #555;
+            margin: 0 0 28px;
+        }
+
+        .connect-dialog .thank-you .submit-btn {
+            width: auto;
+            min-width: 160px;
+            margin-top: 0;
+            padding: 12px 32px;
+        }
+
+        @keyframes pop {
+            0% {
+                transform: scale(.4);
+                opacity: 0;
+            }
+
+            70% {
+                transform: scale(1.1);
+            }
+
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .connect-dialog .thank-you h3 {
+                font-size: 1.6rem;
+            }
+
+            .connect-dialog .thank-you p {
+                font-size: 1rem;
+            }
         }
 
 
@@ -946,40 +1018,186 @@
             .btn {
                 text-align: center;
             }
+        }
 
-            /* Phone: smaller intro */
+
+
+        /* Phone: smaller intro */
+        @media (max-width: 600px) {
+            .connect-dialog .form-intro {
+                font-size: 1.1rem;
+                line-height: 1.4;
+                margin: 0 0 10px;
+            }
+
+            /* Very small phones */
+            @media (max-width: 360px) {
+                .left {
+                    font-size: 0.95rem;
+                }
+
+                .firstsection {
+                    padding: 0 16px;
+                }
+
+                .contact-cta h2 {
+                    font-size: 2rem;
+                }
+            }
+
+            /* Touch devices: no hover lift (hover sticks after tap) */
+            @media (hover: none) {
+                .card:hover .flip {
+                    transform: none;
+                }
+
+                .card:hover .arrow {
+                    transform: none;
+                }
+            }
+
+            /* Tablets and phones */
             @media (max-width: 600px) {
-                .connect-dialog .form-intro {
-                    font-size: 1.1rem;
-                    line-height: 1.4;
-                    margin: 0 0 10px;
+                .connect-dialog {
+                    width: 92vw;
+                    max-height: 88vh;
+                    max-height: 88dvh;
+                    /* accounts for the phone's address bar */
+                    padding: 24px 20px;
+                    margin: auto;
+                    /* keeps the popup centered */
                 }
 
-                /* Very small phones */
-                @media (max-width: 360px) {
-                    .left {
-                        font-size: 0.95rem;
-                    }
-
-                    .firstsection {
-                        padding: 0 16px;
-                    }
-
-                    .contact-cta h2 {
-                        font-size: 2rem;
-                    }
+                .connect-dialog .thank-you {
+                    padding: 28px 0 12px;
                 }
 
-                /* Touch devices: no hover lift (hover sticks after tap) */
-                @media (hover: none) {
-                    .card:hover .flip {
-                        transform: none;
-                    }
-
-                    .card:hover .arrow {
-                        transform: none;
-                    }
+                .connect-dialog .check-circle {
+                    width: 64px;
+                    height: 64px;
+                    margin-bottom: 18px;
                 }
+
+                .connect-dialog .check-circle svg {
+                    width: 32px;
+                    height: 32px;
+                }
+
+                .connect-dialog .thank-you h3 {
+                    font-size: 1.6rem;
+                }
+
+                .connect-dialog .thank-you p {
+                    font-size: 1rem;
+                    margin-bottom: 22px;
+                }
+
+                .connect-dialog .thank-you .submit-btn {
+                    width: 100%;
+                    /* full-width button is easier to tap */
+                    min-width: 0;
+                    padding: 14px;
+                }
+            }
+
+            /* Very small phones */
+            @media (max-width: 360px) {
+                .connect-dialog {
+                    padding: 20px 16px;
+                }
+
+                .connect-dialog .thank-you h3 {
+                    font-size: 1.4rem;
+                }
+            }
+
+            /* Thank-you state: bigger and square (laptop) */
+            .connect-dialog.thanks {
+                width: min(620px, 90vw, 80vh);
+                /* 80vh keeps it on screen on short laptops */
+                aspect-ratio: 1 / 1;
+                height: auto;
+                max-height: none;
+                padding: 40px;
+                overflow: hidden;
+            }
+
+            .connect-dialog[open].thanks {
+                display: flex;
+                /* centers the content in the square */
+                align-items: center;
+                justify-content: center;
+            }
+
+            .connect-dialog.thanks .thank-you {
+                padding: 0;
+                margin: auto;
+            }
+
+            .connect-dialog.thanks .check-circle {
+                width: 120px;
+                height: 120px;
+                margin-bottom: 30px;
+            }
+
+            .connect-dialog.thanks .check-circle svg {
+                width: 60px;
+                height: 60px;
+            }
+
+            .connect-dialog.thanks .thank-you h3 {
+                font-size: 2.8rem;
+                margin-bottom: 14px;
+            }
+
+            .connect-dialog.thanks .thank-you p {
+                font-size: 1.3rem;
+                margin-bottom: 36px;
+            }
+
+            .connect-dialog.thanks .thank-you .submit-btn {
+                min-width: 200px;
+                padding: 16px 40px;
+                font-size: 1.15rem;
+            }
+
+            /* Phones */
+            @media (max-width: 600px) {
+                .connect-dialog.thanks {
+                    width: min(88vw, 400px);
+                    /* still square */
+                    padding: 24px;
+                }
+
+                .connect-dialog.thanks .check-circle {
+                    width: 80px;
+                    height: 80px;
+                    margin-bottom: 20px;
+                }
+
+                .connect-dialog.thanks .check-circle svg {
+                    width: 40px;
+                    height: 40px;
+                }
+
+                .connect-dialog.thanks .thank-you h3 {
+                    font-size: 1.8rem;
+                    margin-bottom: 10px;
+                }
+
+                .connect-dialog.thanks .thank-you p {
+                    font-size: 1rem;
+                    margin-bottom: 24px;
+                }
+
+                .connect-dialog.thanks .thank-you .submit-btn {
+                    width: 100%;
+                    min-width: 0;
+                    padding: 14px;
+                    font-size: 1rem;
+                }
+            }
+        }
     </style>
 </head>
 
@@ -1019,54 +1237,6 @@
                         href="https://drive.google.com/file/d/1aUZj1O77j71AjUA7juZqNXcNS3A6RzeE/view?usp=drive_link"
                         target="_blank" rel="noopener">Download resume</a>
                 </div>
-
-                <dialog id="connectDialog" class="connect-dialog">
-                    <button class="close-btn" id="closeBtn" aria-label="Close">&times;</button>
-                    <p class="form-intro">Fill in your details</p>
-
-                    <form id="connectForm"
-                        action="https://script.google.com/macros/s/AKfycbynTyKhO1RLkggPrS5kj-NKtk_jpE37b40qQ7FhufuCRJr5Vy5EQCzMJjDpWoYKc6Tq/exec"
-                        method="POST">
-                        <label for="name">Full name *</label>
-                        <input type="text" id="name" name="name" required>
-
-                        <label for="email">Email *</label>
-                        <input type="email" id="email" name="email" required>
-
-                        <label for="phone">Phone</label>
-                        <input type="tel" id="phone" name="phone">
-
-                        <label for="company">Company / Organization</label>
-                        <input type="text" id="company" name="company">
-                        <fieldset class="work-group">
-                            <legend>Type of work *</legend>
-                            <label class="check"><input type="checkbox" name="type_of_work" value="Web Development"> Web
-                                Development</label>
-                            <label class="check"><input type="checkbox" name="type_of_work" value="Web Design"> Web
-                                Design</label>
-                            <label class="check"><input type="checkbox" name="type_of_work" value="Cloud"> Cloud</label>
-                            <label class="check"><input type="checkbox" name="type_of_work" value="DevOps">
-                                DevOps</label>
-                            <label class="check other-row">
-                                <input type="checkbox" id="otherCheck" name="type_of_work" value="Other"> Other:
-                                <input type="text" id="otherText" name="type_of_work_other" disabled>
-                            </label>
-                        </fieldset>
-                        <label for="available_time">Time (you'll be available)</label>
-                        <input type="time" id="available_time" name="available_time">
-
-                        <label for="message">Message *</label>
-                        <textarea id="message" name="message" rows="4" required></textarea>
-
-                        <button type="submit" class="submit-btn">Send</button>
-                        <p id="formStatus" role="status"></p>
-                    </form>
-                    <div id="thankYou" class="thank-you" hidden>
-                        <h3>Thank you!</h3>
-                        <p>Your details have been sent. I'll get back to you soon.</p>
-                        <button type="button" class="submit-btn" id="thankYouClose">Close</button>
-                    </div>
-                </dialog>
             </div>
         </section>
         <section class="about" id="about">
@@ -1194,6 +1364,59 @@
                 </div>
             </div>
         </footer>
+        <dialog id="connectDialog" class="connect-dialog">
+            <button class="close-btn" id="closeBtn" aria-label="Close">&times;</button>
+            <p class="form-intro">Fill in your details</p>
+
+            <form id="connectForm"
+                action="https://script.google.com/macros/s/AKfycbynTyKhO1RLkggPrS5kj-NKtk_jpE37b40qQ7FhufuCRJr5Vy5EQCzMJjDpWoYKc6Tq/exec"
+                method="POST">
+                <label for="name">Full name *</label>
+                <input type="text" id="name" name="name" required>
+
+                <label for="email">Email *</label>
+                <input type="email" id="email" name="email" required>
+
+                <label for="phone">Phone</label>
+                <input type="tel" id="phone" name="phone">
+
+                <label for="company">Company / Organization</label>
+                <input type="text" id="company" name="company">
+                <fieldset class="work-group">
+                    <legend>Type of work *</legend>
+                    <label class="check"><input type="checkbox" name="type_of_work" value="Web Development"> Web
+                        Development</label>
+                    <label class="check"><input type="checkbox" name="type_of_work" value="Web Design"> Web
+                        Design</label>
+                    <label class="check"><input type="checkbox" name="type_of_work" value="Cloud"> Cloud</label>
+                    <label class="check"><input type="checkbox" name="type_of_work" value="DevOps">
+                        DevOps</label>
+                    <label class="check other-row">
+                        <input type="checkbox" id="otherCheck" name="type_of_work" value="Other"> Other:
+                        <input type="text" id="otherText" name="type_of_work_other" disabled>
+                    </label>
+                </fieldset>
+                <label for="available_time">Time (you'll be available)</label>
+                <input type="time" id="available_time" name="available_time">
+
+                <label for="message">Message *</label>
+                <textarea id="message" name="message" rows="4" required></textarea>
+
+                <button type="submit" class="submit-btn">Send</button>
+                <p id="formStatus" role="status"></p>
+            </form>
+            <div id="thankYou" class="thank-you" hidden>
+                <div class="check-circle">
+                    <svg viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="#fff" stroke-width="3"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M5 12.5l4.5 4.5L19 7.5" />
+                    </svg>
+                </div>
+                <h3>Thank you!</h3>
+                <p>Your details have been sent.<br>I'll get back to you soon.</p>
+                <button type="button" class="submit-btn" id="thankYouClose">Close</button>
+            </div>
+        </dialog>
     </main>
     <script src="https://unpkg.com/typed.js@3.0.0/dist/typed.umd.js"></script>
     <script>
@@ -1248,7 +1471,9 @@
             formIntro.hidden = false;
             thankYou.hidden = true;
             statusMsg.textContent = "";
+            dialog.classList.remove("thanks");
             dialog.showModal();
+            dialog.scrollTop = 0;
         });
 
         // Close popup
@@ -1282,11 +1507,12 @@
             try {
                 await fetch(form.action, {
                     method: "POST",
-                    body: new URLSearchParams(new FormData(form)),   // this line is the fix
+                    body: new URLSearchParams(new FormData(form)),
                     mode: "no-cors"
                 });
 
                 // no-cors hides the response, so a finished request counts as success
+                dialog.classList.add("thanks");      // NEW: makes the popup square
                 form.reset();
                 otherText.disabled = true;
                 statusMsg.textContent = "";
