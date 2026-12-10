@@ -148,6 +148,158 @@
             color: #fff;
         }
 
+        .connect-dialog .form-intro {
+            font-size: 4rem;
+            /* same size as the "Full name *" label */
+            font-weight: 500;
+            /* same boldness as the labels */
+            line-height: 1.5;
+            margin: 0 0 12px;
+        }
+
+        .connect-dialog::backdrop {
+            background: rgba(0, 0, 0, .5);
+        }
+
+
+
+        .connect-dialog ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .connect-dialog li {
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .connect-dialog li:last-child {
+            border-bottom: none;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 10px;
+            right: 14px;
+            background: none;
+            border: none;
+            font-size: 1.6rem;
+            cursor: pointer;
+        }
+
+        .connect-form-intro,
+        .form-intro {
+            margin: 0 0 16px;
+        }
+
+        #connectForm label {
+            display: block;
+            margin: 14px 0 6px;
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        #connectForm input,
+        #connectForm textarea {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 12px 14px;
+            font: inherit;
+            font-size: 1rem;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+        }
+
+        #connectForm input:focus,
+        #connectForm textarea:focus {
+            outline: 2px solid #2563eb;
+            border-color: #2563eb;
+        }
+
+        .submit-btn {
+            margin-top: 20px;
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            background: #2563eb;
+            color: #fff;
+            font-size: 1.05rem;
+            cursor: pointer;
+        }
+
+        .submit-btn:hover {
+            background: #1d4ed8;
+        }
+
+        .submit-btn:disabled {
+            opacity: .6;
+            cursor: wait;
+        }
+
+        #formStatus {
+            margin: 12px 0 0;
+            font-size: 1rem;
+        }
+
+        #connectForm .work-group {
+            border: none;
+            padding: 0;
+            margin: 14px 0 0;
+        }
+
+        #connectForm .work-group legend {
+            font-weight: 600;
+            font-size: 1rem;
+            padding: 0;
+            margin-bottom: 6px;
+        }
+
+        #connectForm label.check {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 8px 0;
+            font-weight: 400;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+
+        #connectForm label.check input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            padding: 0;
+            flex-shrink: 0;
+        }
+
+        #connectForm .other-row input[type="text"] {
+            flex: 1;
+            padding: 6px 4px;
+            border: none;
+            border-bottom: 1px solid #ccc;
+            border-radius: 0;
+        }
+
+        #connectForm .other-row input[type="text"]:disabled {
+            opacity: .5;
+        }
+
+        .connect-dialog .thank-you {
+            text-align: center;
+            padding: 20px 0;
+        }
+
+        .connect-dialog .thank-you h3 {
+            font-size: 1.6rem;
+            margin: 0 0 10px;
+        }
+
+        .connect-dialog .thank-you p {
+            font-size: 1.1rem;
+            margin: 0 0 10px;
+        }
+
 
         .about {
             background-color: #f6f6f6;
@@ -794,33 +946,40 @@
             .btn {
                 text-align: center;
             }
-        }
 
-        /* Very small phones */
-        @media (max-width: 360px) {
-            .left {
-                font-size: 0.95rem;
-            }
+            /* Phone: smaller intro */
+            @media (max-width: 600px) {
+                .connect-dialog .form-intro {
+                    font-size: 1.1rem;
+                    line-height: 1.4;
+                    margin: 0 0 10px;
+                }
 
-            .firstsection {
-                padding: 0 16px;
-            }
+                /* Very small phones */
+                @media (max-width: 360px) {
+                    .left {
+                        font-size: 0.95rem;
+                    }
 
-            .contact-cta h2 {
-                font-size: 2rem;
-            }
-        }
+                    .firstsection {
+                        padding: 0 16px;
+                    }
 
-        /* Touch devices: no hover lift (hover sticks after tap) */
-        @media (hover: none) {
-            .card:hover .flip {
-                transform: none;
-            }
+                    .contact-cta h2 {
+                        font-size: 2rem;
+                    }
+                }
 
-            .card:hover .arrow {
-                transform: none;
-            }
-        }
+                /* Touch devices: no hover lift (hover sticks after tap) */
+                @media (hover: none) {
+                    .card:hover .flip {
+                        transform: none;
+                    }
+
+                    .card:hover .arrow {
+                        transform: none;
+                    }
+                }
     </style>
 </head>
 
@@ -855,13 +1014,59 @@
                 <span id="element"></span>
 
                 <div class="hero-buttons">
-                    <a class="btn btn-primary"
-                        href="https://docs.google.com/forms/d/e/1FAIpQLSeeprEhFw5q8u1g8cBcB1jE2mTdk0iTlKg7IDcMKEdb2NMQnA/viewform?usp=header"
-                        target="_blank" rel="noopener">LET'S CONNECT</a>
+                    <a class="btn btn-primary" href="#" id="connectBtn" role="button">LET'S CONNECT</a>
                     <a class="btn btn-outline"
                         href="https://drive.google.com/file/d/1aUZj1O77j71AjUA7juZqNXcNS3A6RzeE/view?usp=drive_link"
                         target="_blank" rel="noopener">Download resume</a>
                 </div>
+
+                <dialog id="connectDialog" class="connect-dialog">
+                    <button class="close-btn" id="closeBtn" aria-label="Close">&times;</button>
+                    <p class="form-intro">Fill in your details</p>
+
+                    <form id="connectForm"
+                        action="https://script.google.com/macros/s/AKfycby8XD_JqrpKIYtgdJBQpqi5t8hkc1CkDm1-oPA9XHg95NDmydpOtXgh0Pau4b4kHcj-/exec"
+                        method="POST">
+                        <label for="name">Full name *</label>
+                        <input type="text" id="name" name="name" required>
+
+                        <label for="email">Email *</label>
+                        <input type="email" id="email" name="email" required>
+
+                        <label for="phone">Phone</label>
+                        <input type="tel" id="phone" name="phone">
+
+                        <label for="company">Company / Organization</label>
+                        <input type="text" id="company" name="company">
+                        <fieldset class="work-group">
+                            <legend>Type of work *</legend>
+                            <label class="check"><input type="checkbox" name="type_of_work" value="Web Development"> Web
+                                Development</label>
+                            <label class="check"><input type="checkbox" name="type_of_work" value="Web Design"> Web
+                                Design</label>
+                            <label class="check"><input type="checkbox" name="type_of_work" value="Cloud"> Cloud</label>
+                            <label class="check"><input type="checkbox" name="type_of_work" value="DevOps">
+                                DevOps</label>
+                            <label class="check other-row">
+                                <input type="checkbox" id="otherCheck" name="type_of_work" value="Other"> Other:
+                                <input type="text" id="otherText" name="type_of_work_other" disabled>
+                            </label>
+                        </fieldset>
+                        <label for="available_time">Time (you'll be available)</label>
+                        <input type="time" id="available_time" name="available_time">
+
+                        <label for="message">Message *</label>
+                        <textarea id="message" name="message" rows="4" required></textarea>
+
+                        <button type="submit" class="submit-btn">Send</button>
+                        <p id="formStatus" role="status"></p>
+                    </form>
+                    <div id="thankYou" class="thank-you" hidden>
+                        <h3>Thank you!</h3>
+                        <p>Your details have been sent. I'll get back to you soon.</p>
+                        <button type="button" class="submit-btn" id="thankYouClose">Close</button>
+                    </div>
+                </dialog>
             </div>
         </section>
         <section class="about" id="about">
@@ -1027,6 +1232,74 @@
 
         window.addEventListener('resize', function () {
             if (window.innerWidth > 768) setMenu(false);
+        });
+        const dialog = document.getElementById("connectDialog");
+        const form = document.getElementById("connectForm");
+        const statusMsg = document.getElementById("formStatus");
+        const otherCheck = document.getElementById("otherCheck");
+        const otherText = document.getElementById("otherText");
+        const thankYou = document.getElementById("thankYou");
+        const formIntro = document.querySelector(".form-intro");
+
+        // Open popup (and reset it to the form view)
+        document.getElementById("connectBtn").addEventListener("click", (e) => {
+            e.preventDefault();               // stops the "#" link from jumping to the top
+            form.hidden = false;
+            formIntro.hidden = false;
+            thankYou.hidden = true;
+            statusMsg.textContent = "";
+            dialog.showModal();
+        });
+
+        // Close popup
+        document.getElementById("closeBtn").addEventListener("click", () => dialog.close());
+        document.getElementById("thankYouClose").addEventListener("click", () => dialog.close());
+        dialog.addEventListener("click", (e) => {
+            if (e.target === dialog) dialog.close();   // click outside to close
+        });
+
+        // "Other" text box only works when its checkbox is ticked
+        otherCheck.addEventListener("change", () => {
+            otherText.disabled = !otherCheck.checked;
+            if (otherCheck.checked) otherText.focus();
+            else otherText.value = "";
+        });
+
+        // Submit
+        form.addEventListener("submit", async (e) => {
+            e.preventDefault();
+
+            // Require at least one type of work
+            if (!form.querySelector('input[name="type_of_work"]:checked')) {
+                statusMsg.textContent = "Please choose at least one type of work.";
+                return;
+            }
+
+            const btn = form.querySelector(".submit-btn");
+            btn.disabled = true;
+            statusMsg.textContent = "Sending...";
+
+            try {
+                const res = await fetch(form.action, {
+                    method: "POST",
+                    body: new FormData(form),
+                    mode: "no-cors"
+                });
+                // With no-cors the response is hidden, so treat a completed request as success
+                if (res.ok || res.type === "opaque") {
+                    form.reset();
+                    otherText.disabled = true;
+                    statusMsg.textContent = "";
+                    form.hidden = true;
+                    formIntro.hidden = true;
+                    thankYou.hidden = false;
+                } else {
+                    statusMsg.textContent = "Something went wrong. Please try again.";
+                }
+            } catch {
+                statusMsg.textContent = "Network error. Please try again.";
+            }
+            btn.disabled = false;
         });
     </script>
 </body>
