@@ -68,7 +68,6 @@
             color: rgb(0, 0, 0);
         }
 
-        /* hamburger button: hidden on desktop */
         .menu-toggle {
             display: none;
         }
@@ -108,9 +107,7 @@
 
         .firstsection .hero-buttons {
             width: auto;
-            /* overrides the .firstsection div { width: 30% } rule */
             margin: 40px 0 0;
-            /* overrides the 60px margin */
             display: flex;
             flex-wrap: wrap;
             gap: 20px;
@@ -118,24 +115,13 @@
 
         .btn {
             padding: 18px 38px;
-            /* was 14px 28px */
             border-radius: 999px;
             border: 1px solid #1c1c1c;
             font-size: 1.25rem;
-            /* was 1rem */
             font-weight: 500;
             line-height: 1;
             text-decoration: none;
             transition: background-color 0.2s, color 0.2s;
-        }
-
-        .btn-primary {
-            background: #1c1c1c;
-            color: #fff;
-        }
-
-        .btn-primary:hover {
-            background: #3a3a3a;
         }
 
         .btn-outline {
@@ -146,230 +132,6 @@
         .btn-outline:hover {
             background: #1c1c1c;
             color: #fff;
-        }
-
-        .connect-dialog .form-intro {
-            font-size: 4rem;
-            /* same size as the "Full name *" label */
-            font-weight: 500;
-            /* same boldness as the labels */
-            line-height: 1.5;
-            margin: 0 0 12px;
-        }
-
-        .connect-dialog::backdrop {
-            background: rgba(0, 0, 0, .5);
-        }
-
-        .connect-dialog {
-            border: none;
-            border-radius: 12px;
-            width: min(92vw, 560px);
-            max-height: 90vh;
-            max-height: 90dvh;
-            padding: 32px 36px;
-            box-sizing: border-box;
-            overflow-y: auto;
-            overflow-x: hidden;
-            box-shadow: 0 10px 40px rgba(0, 0, 0, .25);
-        }
-
-
-
-        .connect-dialog ul {
-            list-style: none;
-            padding: 0;
-            margin: 0;
-        }
-
-        .connect-dialog li {
-            padding: 10px 0;
-            border-bottom: 1px solid #eee;
-        }
-
-        .connect-dialog li:last-child {
-            border-bottom: none;
-        }
-
-        .close-btn {
-            position: absolute;
-            top: 10px;
-            right: 14px;
-            background: none;
-            border: none;
-            font-size: 1.6rem;
-            cursor: pointer;
-        }
-
-        .connect-form-intro,
-        .form-intro {
-            margin: 0 0 16px;
-        }
-
-        #connectForm label {
-            display: block;
-            margin: 14px 0 6px;
-            font-weight: 600;
-            font-size: 1rem;
-        }
-
-        #connectForm input,
-        #connectForm textarea {
-            width: 100%;
-            box-sizing: border-box;
-            padding: 12px 14px;
-            font: inherit;
-            font-size: 1rem;
-            border: 1px solid #ccc;
-            border-radius: 8px;
-        }
-
-        #connectForm input:focus,
-        #connectForm textarea:focus {
-            outline: 2px solid #2563eb;
-            border-color: #2563eb;
-        }
-
-        .submit-btn {
-            margin-top: 20px;
-            width: 100%;
-            padding: 12px;
-            border: none;
-            border-radius: 8px;
-            background: #2563eb;
-            color: #fff;
-            font-size: 1.05rem;
-            cursor: pointer;
-        }
-
-        .submit-btn:hover {
-            background: #1d4ed8;
-        }
-
-        .submit-btn:disabled {
-            opacity: .6;
-            cursor: wait;
-        }
-
-        #formStatus {
-            margin: 12px 0 0;
-            font-size: 1rem;
-        }
-
-        #connectForm .work-group {
-            border: none;
-            padding: 0;
-            margin: 14px 0 0;
-        }
-
-        #connectForm .work-group legend {
-            font-weight: 600;
-            font-size: 1rem;
-            padding: 0;
-            margin-bottom: 6px;
-        }
-
-        #connectForm label.check {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            margin: 8px 0;
-            font-weight: 400;
-            font-size: 1rem;
-            cursor: pointer;
-        }
-
-        #connectForm label.check input[type="checkbox"] {
-            width: 20px;
-            height: 20px;
-            padding: 0;
-            flex-shrink: 0;
-        }
-
-        #connectForm .other-row input[type="text"] {
-            flex: 1;
-            padding: 6px 4px;
-            border: none;
-            border-bottom: 1px solid #ccc;
-            border-radius: 0;
-        }
-
-        #connectForm .other-row input[type="text"]:disabled {
-            opacity: .5;
-        }
-
-        .connect-dialog .thank-you {
-            width: 100%;
-            box-sizing: border-box;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            text-align: center;
-            padding: 40px 10px 20px;
-        }
-
-        .connect-dialog .thank-you[hidden] {
-            display: none;
-        }
-
-        /* keeps hidden working with flex */
-
-        .connect-dialog .check-circle {
-            width: 76px;
-            height: 76px;
-            border-radius: 50%;
-            background: #22c55e;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-bottom: 22px;
-            box-shadow: 0 8px 20px rgba(34, 197, 94, .35);
-            animation: pop .45s ease-out;
-        }
-
-        .connect-dialog .thank-you h3 {
-            font-size: 2rem;
-            margin: 0 0 10px;
-        }
-
-        .connect-dialog .thank-you p {
-            font-size: 1.1rem;
-            line-height: 1.6;
-            color: #555;
-            margin: 0 0 28px;
-        }
-
-        .connect-dialog .thank-you .submit-btn {
-            width: auto;
-            min-width: 160px;
-            margin-top: 0;
-            padding: 12px 32px;
-        }
-
-        @keyframes pop {
-            0% {
-                transform: scale(.4);
-                opacity: 0;
-            }
-
-            70% {
-                transform: scale(1.1);
-            }
-
-            100% {
-                transform: scale(1);
-                opacity: 1;
-            }
-        }
-
-        @media (max-width: 480px) {
-            .connect-dialog .thank-you h3 {
-                font-size: 1.6rem;
-            }
-
-            .connect-dialog .thank-you p {
-                font-size: 1rem;
-            }
         }
 
 
@@ -687,70 +449,13 @@
             }
         }
 
-        .contact {
+        .contac {
             background-color: #1c1c1c;
             color: #f6f6f6;
-            padding: 90px 4vw 50px;
+            padding: 50px 4vw 50px;
         }
 
-        .contact-inner {
-            max-width: 1520px;
-            margin: 0 auto;
-        }
-
-        .contact-label {
-            margin: 0 0 70px;
-            font-size: 14px;
-            letter-spacing: 0.03em;
-            text-transform: uppercase;
-            color: #a8a8a8;
-        }
-
-        .contact-cta {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 24px;
-            text-decoration: none;
-            color: inherit;
-        }
-
-        .contact-cta h2 {
-            margin: 0;
-            font-size: clamp(2.5rem, 6.2vw, 6.5rem);
-            font-weight: 400;
-            line-height: 1.1;
-            letter-spacing: -0.03em;
-        }
-
-        .contact-arrow {
-            font-size: clamp(2rem, 4vw, 4.5rem);
-            line-height: 1;
-            transition: transform 0.3s ease;
-        }
-
-        .contact-cta:hover .contact-arrow {
-            transform: translate(8px, -8px);
-        }
-
-        .contact-mail {
-            display: inline-block;
-            margin: 60px 0 70px;
-            font-size: clamp(1.1rem, 1.6vw, 1.7rem);
-            color: #e6e6e6;
-            text-decoration: underline;
-            text-underline-offset: 6px;
-            text-decoration-color: #777;
-            transition: color 0.2s, text-decoration-color 0.2s;
-            overflow-wrap: anywhere;
-        }
-
-        .contact-mail:hover {
-            color: #fff;
-            text-decoration-color: #fff;
-        }
-
-        .contact-bottom {
+        .contac-bottom {
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -762,36 +467,29 @@
             color: #a8a8a8;
         }
 
-        .contact-links {
+        .contac-links {
             display: flex;
             gap: 36px;
         }
 
-        .contact-links a {
+        .contac-links a {
             color: #e6e6e6;
             text-decoration: none;
             transition: color 0.2s;
         }
 
-        .contact-links a:hover {
+        .contac-links a:hover {
             color: #fff;
             text-decoration: underline;
         }
 
         @media (max-width: 800px) {
-            .contact {
-                padding: 60px 24px 36px;
-            }
 
-            .contact-label {
+            .contac-label {
                 margin-bottom: 40px;
             }
 
-            .contact-mail {
-                margin: 36px 0 44px;
-            }
-
-            .contact-links {
+            .contac-links {
                 gap: 20px;
                 flex-wrap: wrap;
             }
@@ -818,36 +516,36 @@
 
         /* Tablets and below: stack the hero */
         @media (max-width: 900px) {
-            @media (max-width: 900px) {
-                .firstsection {
-                    flex-direction: column-reverse;
-                    align-items: stretch;
-                    justify-content: flex-start;
-                    gap: 50px;
-                    margin: 70px 0 48px;
-                    padding: 0 24px;
-                }
 
-                .firstsection .leftSection,
-                .firstsection .rightSection {
-                    width: 100%;
-                    /* this is the important line */
-                    margin: 0;
-                }
-
-                .firstsection .rightSection {
-                    font-size: clamp(2rem, 7.5vw, 3rem);
-                    line-height: 1.25;
-                    min-height: 5.6em;
-                }
-
-                .leftSection img {
-                    display: block;
-                    width: 100%;
-                    max-width: 480px;
-                    margin: 0 auto;
-                }
+            .firstsection {
+                flex-direction: column-reverse;
+                align-items: stretch;
+                justify-content: flex-start;
+                gap: 50px;
+                margin: 70px 0 48px;
+                padding: 0 24px;
             }
+
+            .firstsection .leftSection,
+            .firstsection .rightSection {
+                width: 100%;
+                /* this is the important line */
+                margin: 0;
+            }
+
+            .firstsection .rightSection {
+                font-size: clamp(2rem, 7.5vw, 3rem);
+                line-height: 1.25;
+                min-height: 5.6em;
+            }
+
+            .leftSection img {
+                display: block;
+                width: 100%;
+                max-width: 480px;
+                margin: 0 auto;
+            }
+
         }
 
         /* Phones: hamburger nav */
@@ -998,15 +696,12 @@
                 font-size: 14px;
             }
 
-            .contact-cta h2 {
-                font-size: 2.25rem;
-            }
 
-            .contact-arrow {
+            .contac-arrow {
                 font-size: 2rem;
             }
 
-            .contact-bottom {
+            .contac-bottom {
                 flex-direction: column;
                 align-items: flex-start;
             }
@@ -1020,182 +715,329 @@
             }
         }
 
+        .contact {
+            --navy: #011c2b;
+            --line: #c9c9c9;
+            --label: #8f9296;
+            --grey: #d9d9d9;
+            --accent: #f4b000;
+            --error: #c0392b;
+            --ok: #1b6b3a;
+
+            padding: 3rem 1rem;
+            background: #f8f8f8;
+            color: var(--navy);
+            font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
+        }
+
+        .contact *,
+        .contact *::before,
+        .contact *::after {
+            box-sizing: border-box;
+        }
+
+        .contact-card {
+            max-width: 64rem;
+            margin: 0 auto;
+            padding: .75rem;
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 2px 14px rgba(1, 28, 43, .06);
+        }
 
 
-        /* Phone: smaller intro */
-        @media (max-width: 600px) {
-            .connect-dialog .form-intro {
-                font-size: 1.1rem;
-                line-height: 1.4;
-                margin: 0 0 10px;
+        .contact-form-wrap {
+            padding: 1.75rem 2.25rem 1.5rem;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 1.75rem 2rem;
+        }
+
+        .form-grid .span-2 {
+            grid-column: span 2;
+        }
+
+        .form-grid .full {
+            grid-column: 1 / -1;
+        }
+
+        .field {
+            min-width: 0;
+        }
+
+        .field>label {
+            display: block;
+            margin-bottom: .1rem;
+            color: var(--label);
+            font-size: .78rem;
+            transition: color .15s;
+        }
+
+        .field .optional {
+            color: #b3b5b8;
+            font-size: .72rem;
+        }
+
+        .field:focus-within>label {
+            color: var(--navy);
+        }
+
+        .field input[type="text"],
+        .field input[type="email"],
+        .field input[type="tel"],
+        .field textarea {
+            display: block;
+            width: 100%;
+            padding: .5rem 0;
+            font: inherit;
+            font-size: .92rem;
+            color: var(--navy);
+            background: transparent;
+            border: 0;
+            border-bottom: 1px solid var(--line);
+            border-radius: 0;
+            outline: none;
+        }
+
+        .field textarea {
+            resize: vertical;
+            min-height: 3.25rem;
+        }
+
+        .field textarea::placeholder {
+            color: #9b9b9b;
+        }
+
+        .field input:focus-visible,
+        .field textarea:focus-visible {
+            border-bottom-color: var(--navy);
+            box-shadow: 0 1px 0 var(--navy);
+        }
+
+
+        .dropdown {
+            position: relative;
+        }
+
+        .contact .dropdown-toggle {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: .75rem;
+            width: 100%;
+            padding: .5rem 0;
+            font: inherit;
+            font-size: .92rem;
+            text-align: left;
+            color: var(--navy);
+            background: transparent;
+            border: 0;
+            border-bottom: 1px solid var(--line);
+            border-radius: 0;
+            cursor: pointer;
+        }
+
+        .contact .dropdown-toggle:focus-visible {
+            outline: none;
+            border-bottom-color: var(--navy);
+            box-shadow: 0 1px 0 var(--navy);
+        }
+
+        .dropdown-value {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .dropdown-value.placeholder {
+            color: #9b9b9b;
+        }
+
+        .chevron {
+            flex-shrink: 0;
+            color: var(--label);
+            transition: transform .15s;
+        }
+
+        .dropdown-toggle[aria-expanded="true"] .chevron {
+            transform: rotate(180deg);
+        }
+
+        .dropdown-panel {
+            position: absolute;
+            top: calc(100% + .4rem);
+            left: 0;
+            right: 0;
+            z-index: 10;
+            padding: 1rem 1.1rem .5rem;
+            background: #fff;
+            border: 1px solid #e3e3e3;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(1, 28, 43, .16);
+        }
+
+        .field .check {
+            display: flex;
+            align-items: center;
+            gap: .7rem;
+            margin: 0 0 .75rem;
+            font-size: .88rem;
+            color: var(--navy);
+            cursor: pointer;
+        }
+
+        .check input[type="checkbox"] {
+            appearance: none;
+            -webkit-appearance: none;
+            flex-shrink: 0;
+            width: 1.15rem;
+            height: 1.15rem;
+            margin: 0;
+            background: var(--grey);
+            border: 0;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .check input[type="checkbox"]:checked {
+            background-color: var(--navy);
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='%23ffffff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: 80%;
+        }
+
+        .check input[type="checkbox"]:focus-visible {
+            outline: 2px solid var(--navy);
+            outline-offset: 2px;
+        }
+
+        .field .check.other {
+            gap: .75rem;
+            margin-bottom: .75rem;
+            cursor: default;
+        }
+
+        .field .check.other .check {
+            margin: 0;
+            white-space: nowrap;
+        }
+
+        .field .check.other input[type="text"] {
+            flex: 1;
+            min-width: 0;
+            padding: .25rem 0;
+            font-size: .88rem;
+        }
+
+        .field .check.other input[type="text"]:disabled {
+            opacity: .45;
+        }
+
+
+        .field .error {
+            margin: .35rem 0 0;
+            color: var(--error);
+            font-size: .75rem;
+        }
+
+        .field.invalid>label {
+            color: var(--error);
+        }
+
+        .field.invalid input[type="text"],
+        .field.invalid input[type="email"],
+        .field.invalid input[type="tel"],
+        .field.invalid textarea,
+        .field.invalid .dropdown-toggle {
+            border-bottom-color: var(--error);
+        }
+
+
+        .actions {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            margin-top: 2rem;
+        }
+
+        .contact .send {
+            padding: .9rem 2.6rem;
+            font: inherit;
+            font-size: .95rem;
+            font-weight: 500;
+            color: #fff;
+            background: var(--navy);
+            border: 0;
+            border-radius: 6px;
+            box-shadow: 0 2px 6px rgba(1, 28, 43, .25);
+            cursor: pointer;
+            transition: background-color .15s;
+        }
+
+        .contact .send:hover {
+            background: #0b3550;
+        }
+
+        .contact .send:focus-visible {
+            outline: 2px solid var(--navy);
+            outline-offset: 3px;
+        }
+
+        .contact .send:disabled {
+            opacity: .6;
+            cursor: progress;
+        }
+
+        #form-status {
+            min-height: 1.4em;
+            margin: .9rem 0 0;
+            color: var(--label);
+            font-size: .85rem;
+            text-align: right;
+        }
+
+        #form-status.ok {
+            color: var(--ok);
+        }
+
+        #form-status.fail {
+            color: var(--error);
+        }
+
+        .hp {
+            position: absolute;
+            left: -9999px;
+        }
+
+
+        @media (max-width: 52rem) {
+            .contact-form-wrap {
+                padding: 1rem .75rem 1.25rem;
             }
 
-            /* Very small phones */
-            @media (max-width: 360px) {
-                .left {
-                    font-size: 0.95rem;
-                }
-
-                .firstsection {
-                    padding: 0 16px;
-                }
-
-                .contact-cta h2 {
-                    font-size: 2rem;
-                }
+            .form-grid {
+                grid-template-columns: 1fr;
+                gap: 1.75rem;
             }
 
-            /* Touch devices: no hover lift (hover sticks after tap) */
-            @media (hover: none) {
-                .card:hover .flip {
-                    transform: none;
-                }
-
-                .card:hover .arrow {
-                    transform: none;
-                }
+            .form-grid .span-2 {
+                grid-column: 1 / -1;
             }
 
-            /* Tablets and phones */
-            @media (max-width: 600px) {
-                .connect-dialog {
-                    width: 92vw;
-                    max-height: 88vh;
-                    max-height: 88dvh;
-                    /* accounts for the phone's address bar */
-                    padding: 24px 20px;
-                    margin: auto;
-                    /* keeps the popup centered */
-                }
-
-                .connect-dialog .thank-you {
-                    padding: 28px 0 12px;
-                }
-
-                .connect-dialog .check-circle {
-                    width: 64px;
-                    height: 64px;
-                    margin-bottom: 18px;
-                }
-
-                .connect-dialog .check-circle svg {
-                    width: 32px;
-                    height: 32px;
-                }
-
-                .connect-dialog .thank-you h3 {
-                    font-size: 1.6rem;
-                }
-
-                .connect-dialog .thank-you p {
-                    font-size: 1rem;
-                    margin-bottom: 22px;
-                }
-
-                .connect-dialog .thank-you .submit-btn {
-                    width: 100%;
-                    /* full-width button is easier to tap */
-                    min-width: 0;
-                    padding: 14px;
-                }
+            .actions {
+                align-items: stretch;
             }
 
-            /* Very small phones */
-            @media (max-width: 360px) {
-                .connect-dialog {
-                    padding: 20px 16px;
-                }
-
-                .connect-dialog .thank-you h3 {
-                    font-size: 1.4rem;
-                }
+            .contact .send {
+                width: 100%;
             }
 
-            /* Thank-you state: bigger and square (laptop) */
-            .connect-dialog.thanks {
-                width: min(620px, 90vw, 80vh);
-                /* 80vh keeps it on screen on short laptops */
-                aspect-ratio: 1 / 1;
-                height: auto;
-                max-height: none;
-                padding: 40px;
-                overflow: hidden;
-            }
-
-            .connect-dialog[open].thanks {
-                display: flex;
-                /* centers the content in the square */
-                align-items: center;
-                justify-content: center;
-            }
-
-            .connect-dialog.thanks .thank-you {
-                padding: 0;
-                margin: auto;
-            }
-
-            .connect-dialog.thanks .check-circle {
-                width: 120px;
-                height: 120px;
-                margin-bottom: 30px;
-            }
-
-            .connect-dialog.thanks .check-circle svg {
-                width: 60px;
-                height: 60px;
-            }
-
-            .connect-dialog.thanks .thank-you h3 {
-                font-size: 2.8rem;
-                margin-bottom: 14px;
-            }
-
-            .connect-dialog.thanks .thank-you p {
-                font-size: 1.3rem;
-                margin-bottom: 36px;
-            }
-
-            .connect-dialog.thanks .thank-you .submit-btn {
-                min-width: 200px;
-                padding: 16px 40px;
-                font-size: 1.15rem;
-            }
-
-            /* Phones */
-            @media (max-width: 600px) {
-                .connect-dialog.thanks {
-                    width: min(88vw, 400px);
-                    /* still square */
-                    padding: 24px;
-                }
-
-                .connect-dialog.thanks .check-circle {
-                    width: 80px;
-                    height: 80px;
-                    margin-bottom: 20px;
-                }
-
-                .connect-dialog.thanks .check-circle svg {
-                    width: 40px;
-                    height: 40px;
-                }
-
-                .connect-dialog.thanks .thank-you h3 {
-                    font-size: 1.8rem;
-                    margin-bottom: 10px;
-                }
-
-                .connect-dialog.thanks .thank-you p {
-                    font-size: 1rem;
-                    margin-bottom: 24px;
-                }
-
-                .connect-dialog.thanks .thank-you .submit-btn {
-                    width: 100%;
-                    min-width: 0;
-                    padding: 14px;
-                    font-size: 1rem;
-                }
+            #form-status {
+                text-align: left;
             }
         }
     </style>
@@ -1232,7 +1074,6 @@
                 <span id="element"></span>
 
                 <div class="hero-buttons">
-                    <a class="btn btn-primary" href="#" id="connectBtn" role="button">LET'S CONNECT</a>
                     <a class="btn btn-outline"
                         href="https://drive.google.com/file/d/1aUZj1O77j71AjUA7juZqNXcNS3A6RzeE/view?usp=drive_link"
                         target="_blank" rel="noopener">Download resume</a>
@@ -1342,81 +1183,112 @@
                 </div>
             </div>
         </section>
-        <footer class="contact" id="contact">
-            <div class="contact-inner">
-                <p class="contact-label">Have a project in mind?</p>
+        <section class="contact" id="contact">
+            <div class="contact-card">
+                <div class="contact-form-wrap">
 
-                <a class="contact-cta" href="mailto:sumitkr2075@gmail.com">
-                    <h2>Let’s make it happen.</h2>
-                    <span class="contact-arrow">↗</span>
-                </a>
+                    <form id="contact-form"
+                        action="
+                        https://script.google.com/macros/s/AKfycbwb27QEnY6T0W8tmU3WawmO-IoRILWCeYRqUHmZeBkVitnCSg2O71McSTvTnwiw5XmE/exec"
+                        method="POST" novalidate>
+                        <div class="form-grid">
 
-                <a class="contact-mail" href="mailto:sumitkr2075@gmail.com">sumitkr2075@gmail.com</a>
+                            <div class="field">
+                                <label for="name">Name</label>
+                                <input id="name" name="name" type="text" autocomplete="name" required />
+                            </div>
 
-                <div class="contact-bottom">
-                    <span>© 2026 Sumit</span>
-                    <div class="contact-links">
-                        <a href="https://github.com/sumit03534" target="_blank" rel="noopener">GitHub ↗</a>
-                        <a href="https://www.linkedin.com/in/sumit-kumar-840u/" target="_blank" rel="noopener">LinkedIn
-                            ↗</a>
-                        <a href="#home">Back to top ↑</a>
-                    </div>
+                            <div class="field">
+                                <label for="email">Email</label>
+                                <input id="email" name="email" type="email" autocomplete="email" required />
+                            </div>
+
+                            <div class="field">
+                                <label for="phone">Phone <span class="optional">(optional)</span></label>
+                                <input id="phone" name="phone" type="tel" autocomplete="tel" />
+                            </div>
+
+                            <div class="field">
+                                <label for="company">Company / organisation <span
+                                        class="optional">(optional)</span></label>
+                                <input id="company" name="company" type="text" autocomplete="organization" />
+                            </div>
+
+                            <div id="work-type" class="field span-2">
+                                <label for="work-type-toggle">Type of work <span class="optional">(select all that
+                                        apply)</span></label>
+
+                                <div class="dropdown">
+                                    <button type="button" id="work-type-toggle" class="dropdown-toggle"
+                                        aria-haspopup="true" aria-expanded="false" aria-controls="work-type-panel">
+                                        <span class="dropdown-value placeholder">Select type of work</span>
+                                        <svg class="chevron" viewBox="0 0 16 16" width="16" height="16"
+                                            aria-hidden="true">
+                                            <path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8"
+                                                stroke-linecap="round" stroke-linejoin="round" />
+                                        </svg>
+                                    </button>
+
+                                    <div id="work-type-panel" class="dropdown-panel" hidden>
+                                        <label class="check"><input type="checkbox" name="work_type"
+                                                value="Web Development" /> Web Development</label>
+                                        <label class="check"><input type="checkbox" name="work_type"
+                                                value="Web Design" /> Web Design</label>
+                                        <label class="check"><input type="checkbox" name="work_type" value="Cloud" />
+                                            Cloud</label>
+                                        <label class="check"><input type="checkbox" name="work_type" value="DevOps" />
+                                            DevOps</label>
+
+                                        <div class="check other">
+                                            <label class="check">
+                                                <input type="checkbox" name="work_type" value="Other" id="work-other" />
+                                                Other:
+                                            </label>
+                                            <input type="text" name="work_type_other" id="work-other-text"
+                                                aria-label="Other type of work" disabled />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="field full">
+                                <label for="message">Message</label>
+                                <textarea id="message" name="message" rows="2" placeholder="Write your message.."
+                                    required></textarea>
+                            </div>
+
+                        </div>
+
+
+                        <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="hp"
+                            aria-hidden="true" />
+
+                        <div class="actions">
+                            <button type="submit" class="send">Send Message</button>
+                            <p id="form-status" role="status" aria-live="polite"></p>
+                        </div>
+                    </form>
+                </div>
+
+            </div>
+
+        </section>
+
+        <footer class="contac" id="contac">
+
+            <div class="contac-bottom">
+                <span>© 2026 Sumit</span>
+                <div class="contac-links">
+                    <a href="mailto:sumitkr2075@gmail.com" target="_blank" rel="noopener">Gmail ↗</a>
+                    <a href="https://github.com/sumit03534" target="_blank" rel="noopener">GitHub ↗</a>
+                    <a href="https://www.linkedin.com/in/sumit-kumar-840u/" target="_blank" rel="noopener">LinkedIn
+                        ↗</a>
+                    <a href="#home">Back to top ↑</a>
                 </div>
             </div>
+
         </footer>
-        <dialog id="connectDialog" class="connect-dialog">
-            <button class="close-btn" id="closeBtn" aria-label="Close">&times;</button>
-            <p class="form-intro">Fill in your details</p>
 
-            <form id="connectForm"
-                action="https://script.google.com/macros/s/AKfycbynTyKhO1RLkggPrS5kj-NKtk_jpE37b40qQ7FhufuCRJr5Vy5EQCzMJjDpWoYKc6Tq/exec"
-                method="POST">
-                <label for="name">Full name *</label>
-                <input type="text" id="name" name="name" required>
-
-                <label for="email">Email *</label>
-                <input type="email" id="email" name="email" required>
-
-                <label for="phone">Phone</label>
-                <input type="tel" id="phone" name="phone">
-
-                <label for="company">Company / Organization</label>
-                <input type="text" id="company" name="company">
-                <fieldset class="work-group">
-                    <legend>Type of work *</legend>
-                    <label class="check"><input type="checkbox" name="type_of_work" value="Web Development"> Web
-                        Development</label>
-                    <label class="check"><input type="checkbox" name="type_of_work" value="Web Design"> Web
-                        Design</label>
-                    <label class="check"><input type="checkbox" name="type_of_work" value="Cloud"> Cloud</label>
-                    <label class="check"><input type="checkbox" name="type_of_work" value="DevOps">
-                        DevOps</label>
-                    <label class="check other-row">
-                        <input type="checkbox" id="otherCheck" name="type_of_work" value="Other"> Other:
-                        <input type="text" id="otherText" name="type_of_work_other" disabled>
-                    </label>
-                </fieldset>
-                <label for="available_time">Time (you'll be available)</label>
-                <input type="time" id="available_time" name="available_time">
-
-                <label for="message">Message *</label>
-                <textarea id="message" name="message" rows="4" required></textarea>
-
-                <button type="submit" class="submit-btn">Send</button>
-                <p id="formStatus" role="status"></p>
-            </form>
-            <div id="thankYou" class="thank-you" hidden>
-                <div class="check-circle">
-                    <svg viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="#fff" stroke-width="3"
-                        stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M5 12.5l4.5 4.5L19 7.5" />
-                    </svg>
-                </div>
-                <h3>Thank you!</h3>
-                <p>Your details have been sent.<br>I'll get back to you soon.</p>
-                <button type="button" class="submit-btn" id="thankYouClose">Close</button>
-            </div>
-        </dialog>
     </main>
     <script src="https://unpkg.com/typed.js@3.0.0/dist/typed.umd.js"></script>
     <script>
@@ -1456,75 +1328,126 @@
         window.addEventListener('resize', function () {
             if (window.innerWidth > 768) setMenu(false);
         });
-        const dialog = document.getElementById("connectDialog");
-        const form = document.getElementById("connectForm");
-        const statusMsg = document.getElementById("formStatus");
-        const otherCheck = document.getElementById("otherCheck");
-        const otherText = document.getElementById("otherText");
-        const thankYou = document.getElementById("thankYou");
-        const formIntro = document.querySelector(".form-intro");
 
-        // Open popup (and reset it to the form view)
-        document.getElementById("connectBtn").addEventListener("click", (e) => {
-            e.preventDefault();               // stops the "#" link from jumping to the top
-            form.hidden = false;
-            formIntro.hidden = false;
-            thankYou.hidden = true;
-            statusMsg.textContent = "";
-            dialog.classList.remove("thanks");
-            dialog.showModal();
-            dialog.scrollTop = 0;
-        });
 
-        // Close popup
-        document.getElementById("closeBtn").addEventListener("click", () => dialog.close());
-        document.getElementById("thankYouClose").addEventListener("click", () => dialog.close());
-        dialog.addEventListener("click", (e) => {
-            if (e.target === dialog) dialog.close();   // click outside to close
-        });
+        (function () {
+            const form = document.getElementById('contact-form');
+            const status = document.getElementById('form-status');
+            const button = form.querySelector('.send');
 
-        // "Other" text box only works when its checkbox is ticked
-        otherCheck.addEventListener("change", () => {
-            otherText.disabled = !otherCheck.checked;
-            if (otherCheck.checked) otherText.focus();
-            else otherText.value = "";
-        });
+            const toggle = document.getElementById('work-type-toggle');
+            const panel = document.getElementById('work-type-panel');
+            const valueEl = toggle.querySelector('.dropdown-value');
+            const otherBox = document.getElementById('work-other');
+            const otherText = document.getElementById('work-other-text');
 
-        // Submit
-        form.addEventListener("submit", async (e) => {
-            e.preventDefault();
-
-            // Require at least one type of work
-            if (!form.querySelector('input[name="type_of_work"]:checked')) {
-                statusMsg.textContent = "Please choose at least one type of work.";
-                return;
-            }
-
-            const btn = form.querySelector(".submit-btn");
-            btn.disabled = true;
-            statusMsg.textContent = "Sending...";
-
-            try {
-                await fetch(form.action, {
-                    method: "POST",
-                    body: new URLSearchParams(new FormData(form)),
-                    mode: "no-cors"
+            /* ----- Type of work dropdown ----- */
+            function updateSummary() {
+                otherText.disabled = !otherBox.checked;
+                const picked = Array.from(panel.querySelectorAll('input[name="work_type"]:checked')).map(function (box) {
+                    return box === otherBox && otherText.value.trim() ? otherText.value.trim() : box.value;
                 });
-
-                // no-cors hides the response, so a finished request counts as success
-                dialog.classList.add("thanks");      // NEW: makes the popup square
-                form.reset();
-                otherText.disabled = true;
-                statusMsg.textContent = "";
-                form.hidden = true;
-                formIntro.hidden = true;
-                thankYou.hidden = false;
-
-            } catch {
-                statusMsg.textContent = "Network error. Please try again.";
+                valueEl.textContent = picked.length ? picked.join(', ') : 'Select type of work';
+                valueEl.classList.toggle('placeholder', picked.length === 0);
             }
-            btn.disabled = false;
-        });
+
+            function setOpen(open) {
+                panel.hidden = !open;
+                toggle.setAttribute('aria-expanded', String(open));
+            }
+
+            toggle.addEventListener('click', function () { setOpen(panel.hidden); });
+
+            document.addEventListener('click', function (e) {
+                if (!panel.hidden && !e.target.closest('#work-type')) setOpen(false);
+            });
+
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape' && !panel.hidden) {
+                    setOpen(false);
+                    toggle.focus();
+                }
+            });
+
+            panel.addEventListener('change', function (e) {
+                if (e.target === otherBox && !otherBox.checked) otherText.value = '';
+                updateSummary();
+                if (e.target === otherBox && otherBox.checked) otherText.focus();
+            });
+
+            otherText.addEventListener('input', updateSummary);
+            form.addEventListener('reset', function () { setTimeout(updateSummary, 0); });
+
+            /* ----- Validation ----- */
+            function setError(input, message) {
+                const field = input.closest('.field');
+                field.classList.toggle('invalid', Boolean(message));
+                const old = field.querySelector('.error');
+                if (old) old.remove();
+                if (message) {
+                    const p = document.createElement('p');
+                    p.className = 'error';
+                    p.textContent = message;
+                    field.appendChild(p);
+                }
+            }
+
+            function validate() {
+                const name = form.elements.name;
+                const email = form.elements.email;
+                const phone = form.elements.phone;
+                const workGroup = document.getElementById('work-type');
+                const message = form.elements.message;
+
+                setError(name, name.value.trim() ? '' : 'Enter your name.');
+                setError(email, /^\S+@\S+\.\S+$/.test(email.value.trim()) ? '' : 'Enter a valid email address.');
+                setError(
+                    phone,
+                    !phone.value.trim() || /^[+\d][\d\s().-]{6,}$/.test(phone.value.trim())
+                        ? ''
+                        : 'Enter a valid phone number, or leave it blank.'
+                );
+
+                const picked = form.querySelectorAll('input[name="work_type"]:checked').length;
+                let workError = '';
+                if (!picked) workError = 'Select at least one type of work.';
+                else if (otherBox.checked && !otherText.value.trim()) workError = 'Describe the other type of work.';
+                setError(workGroup, workError);
+
+                setError(message, message.value.trim().length >= 10 ? '' : 'Write at least 10 characters.');
+
+                return !form.querySelector('.field.invalid');
+            }
+
+            /* ----- Submit ----- */
+            form.addEventListener('submit', async function (e) {
+                e.preventDefault();
+                status.className = '';
+                status.textContent = '';
+                if (!validate()) return;
+
+                button.disabled = true;
+                button.textContent = 'Sending...';
+
+                try {
+                    const res = await fetch(form.action, {
+                        method: 'POST',
+                        body: new FormData(form)
+                    });
+                    const data = await res.json();
+                    if (!res.ok || data.result !== 'success') throw new Error('Request failed');
+                    form.reset();
+                    status.className = 'ok';
+                    status.textContent = 'Message sent. I will reply soon.';
+                } catch (err) {
+                    status.className = 'fail';
+                    status.textContent = 'Message not sent. Check your connection and try again.';
+                } finally {
+                    button.disabled = false;
+                    button.textContent = 'Send Message';
+                }
+            });
+        })();
     </script>
 </body>
 
