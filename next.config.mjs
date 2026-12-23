@@ -1,22 +1,9 @@
-/** @type {import('next').NextConfig} */
 const nextConfig = {
-  /* config options here */
-
-  allowedDevOrigins: ["192.168.1.35"],
-
-  experimental: {
-    agentFeedback: true,
-  },
-  cacheComponents: true,
-  partialPrefetching: true,
-  reactCompiler: true,
-  turbopack: {
-    rules: {
-      "*.css": {
-        loaders: ["@tailwindcss/turbopack"],
-        as: "*.css",
-      },
-    },
+  output: "export",
+  basePath: "/SUMIT-S-PORTFOLIO",
+  trailingSlash: true,
+  images: {
+    unoptimized: true,
   },
 };
 
